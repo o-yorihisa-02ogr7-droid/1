@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素数チャレンジ！</title>
+<style>
+  body { font-family: sans-serif; text-align: center; background: #f0f0f0; }
+  #gameBox { background: white; margin: 40px auto; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 90%; max-width: 400px; }
+  button { margin: 8px; padding: 10px 18px; font-size: 18px; border-radius: 10px; cursor: pointer; }
+  .correct { color: green; font-weight: bold; }
+  .wrong { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div id="gameBox">
+  <h1>素数チャレンジ！</h1>
+  <p id="question">ここに問題が出るよ</p>
+  <div id="choices">
+    <button onclick="answer(true)">素数！</button>
+    <button onclick="answer(false)">素数じゃない！</button>
+  </div>
+  <p id="result"></p>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_Qs-NFdKA8gHgn4Wvjnf80dZAl4ZYlJAvKtgRy3EAaSNz2SctYqvDupMJtX-lBvPU/exec";
+
+let currentNumber;
+let correctCount = 0;
+let totalCount = 0;
+
+function getRandomOddNumber() {
+  let n;
+  do {
+    n = Math.floor(Math.random() * 100) + 3; // 3〜102まで
+  } while (n % 2 === 0); // 偶数を除外
+  return n;
+}
+
+function isPrime(n) {
+  if (n < 2) return false;
+  for (let i = 2; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) return false;
+  }
+  return true;
+}
+
+function nextQuestion() {
+  document.getElementById("result").textContent = "";
+  currentNumber = getRandomOddNumber();
+  document.getElementById("question").textContent = `この数字「${currentNumber}」は素数かな？`;
+  document.getElementById("choices").style.display = "block";
+}
+
+function answer(isPrimeAnswer) {
+  const correct = isPrime(currentNumber);
+  totalCount++;
+  
+  let msg = "";
+  if (correct === isPrimeAnswer) {
+    correctCount++;
+    msg = "正解！🎉";
+    document.getElementById("result").className = "correct";
+  } else {
+    msg = "残念💦";
+    document.getElementById("result").className = "wrong";
+  }
+  
+  document.getElementById("result").textContent = `${msg} (${correctCount}/${totalCount})`;
+  document.getElementById("choices").style.display = "none";
+
+  // Gmail送信
+  sendResult(currentNumber, isPrimeAnswer, correct);
+  
+  // 次の問題を2秒後に出す
+  setTimeout(nextQuestion, 2000);
+}
+
+function sendResult(num, userAnswer, isCorrect) {
+  const data = {
+    number: num,
+    userAnswer: userAnswer ? "素数" : "素数じゃない",
+    correct: isCorrect ? "〇" : "✕",
+    score: `${correctCount}/${totalCount}`
+  };
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors", // ← CORSエラー回避
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  })
+  .catch(err => console.error("送信失敗:", err));
+}
+
+window.onload = nextQuestion;
+</script>
+
+</body>
+</html>
