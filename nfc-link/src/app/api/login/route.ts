@@ -3,12 +3,20 @@ import {
   SESSION_COOKIE,
   assertSameOriginMutation,
   createSessionToken,
+  getAdminPassword,
   passwordsMatch,
 } from "@/lib/auth";
 
 export async function POST(request: Request) {
   const blocked = assertSameOriginMutation(request);
   if (blocked) return blocked;
+
+  if (!(await getAdminPassword())) {
+    return NextResponse.json(
+      { error: "ADMIN_PASSWORD が未設定です。公開アプリのシークレットを設定してください。" },
+      { status: 503 },
+    );
+  }
 
   let body: { password?: string };
   try {
@@ -17,14 +25,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "不正なリクエストです" }, { status: 400 });
   }
 
-  if (!passwordsMatch(String(body.password ?? ""))) {
+  if (!(await passwordsMatch(String(body.password ?? "")))) {
     return NextResponse.json({ error: "パスワードが違います" }, { status: 401 });
+  }
+
+  const token = await createSessionToken();
+  if (!token) {
+    return NextResponse.json({ error: "ログインに失敗しました" }, { status: 503 });
   }
 
   const response = NextResponse.json({ ok: true });
   response.cookies.set({
     name: SESSION_COOKIE,
-    value: createSessionToken(),
+    value: token,
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

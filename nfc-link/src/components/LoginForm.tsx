@@ -3,11 +3,11 @@
 import { useState, type FormEvent } from "react";
 
 type Props = {
-  sampleMode: boolean;
+  samplePasswordHint: string | null;
 };
 
-export function LoginForm({ sampleMode }: Props) {
-  const [password, setPassword] = useState(sampleMode ? "admin" : "");
+export function LoginForm({ samplePasswordHint }: Props) {
+  const [password, setPassword] = useState(samplePasswordHint ?? "");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -36,10 +36,11 @@ export function LoginForm({ sampleMode }: Props) {
 
   return (
     <form onSubmit={onSubmit} className="animate-rise-delay flex w-full max-w-md flex-col gap-4">
-      {sampleMode ? (
+      {samplePasswordHint ? (
         <p className="rounded-xl border border-sun/40 bg-sun/20 px-4 py-3 text-sm text-ink-soft">
-          ローカル試用モードです。パスワードは <code className="font-mono">admin</code> です。
-          公開時はシークレット <code className="font-mono">ADMIN_PASSWORD</code> を設定してください。
+          ローカル試用モードです。パスワードは{" "}
+          <code className="font-mono">{samplePasswordHint}</code> です。公開時はシークレット{" "}
+          <code className="font-mono">ADMIN_PASSWORD</code> を設定してください。
         </p>
       ) : null}
       <label className="flex flex-col gap-2 text-sm text-ink-soft">

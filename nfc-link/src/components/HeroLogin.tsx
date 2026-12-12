@@ -1,10 +1,10 @@
 import { LoginForm } from "./LoginForm";
 
 type Props = {
-  sampleMode: boolean;
+  samplePasswordHint: string | null;
 };
 
-export function HeroLogin({ sampleMode }: Props) {
+export function HeroLogin({ samplePasswordHint }: Props) {
   return (
     <main className="relative mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-5 py-16 sm:px-8">
       <div className="pointer-events-none absolute inset-x-0 top-10 -z-10 flex justify-center">
@@ -32,7 +32,7 @@ export function HeroLogin({ sampleMode }: Props) {
         <div className="panel p-6 sm:p-8">
           <h2 className="font-display text-xl text-ink">管理画面ログイン</h2>
           <p className="mt-2 mb-6 text-sm text-ink-soft">タグの作成と飛び先の変更はここから行います。</p>
-          <LoginForm sampleMode={sampleMode} />
+          <LoginForm samplePasswordHint={samplePasswordHint} />
         </div>
       </div>
     </main>

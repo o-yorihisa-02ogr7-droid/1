@@ -17,7 +17,7 @@ npm install
 env -u DATABASE_URL npm run dev
 ```
 
-ローカルではパスワード `admin`、データは `.pglite/` に保存されます。
+ローカルでは初回起動時に管理パスワードが自動生成され、ログイン画面に表示されます（`.pglite/` に保存）。
 
 ## 公開時の注意
 
