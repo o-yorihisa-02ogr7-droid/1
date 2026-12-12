@@ -16,7 +16,7 @@ function tagUrl(code: string): string {
 export function AdminDashboard({ initialTags, sampleMode }: Props) {
   const [tags, setTags] = useState(initialTags);
   const [label, setLabel] = useState("");
-  const [destinationUrl, setDestinationUrl] = useState("https://");
+  const [destinationUrl, setDestinationUrl] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -49,7 +49,7 @@ export function AdminDashboard({ initialTags, sampleMode }: Props) {
       }
       setTags((prev) => [data.tag!, ...prev]);
       setLabel("");
-      setDestinationUrl("https://");
+      setDestinationUrl("");
       setMessage(`タグ「${data.tag.code}」を作成しました。下のNFC用URLをタグに書き込んでください。`);
       setCopiedCode(data.tag.code);
     } catch {
