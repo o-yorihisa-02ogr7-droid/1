@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026冬 課外文理共通問題 解答</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<style>
+  :root {
+    --ink: #1a1f2e;
+    --muted: #5a6478;
+    --line: #e4e8f0;
+    --paper: #faf9f7;
+    --accent: #1e4d6b;
+    --soft: #eef3f7;
+    --ok: #0f5c4c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 80% 50% at 10% -10%, #dce8f0 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, #f0e8dc 0%, transparent 50%),
+      var(--paper);
+    line-height: 1.75;
+  }
+  header {
+    padding: 2.5rem 1.25rem 1.5rem;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  header h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0 0 0.4rem;
+    color: var(--accent);
+  }
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-size: 0.95rem;
+  }
+  nav {
+    max-width: 820px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  nav a {
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: white;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  nav a:hover { background: var(--soft); }
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 1.25rem 4rem;
+  }
+  section {
+    background: white;
+    border: 1px solid var(--line);
+    margin-bottom: 1.5rem;
+    padding: 1.5rem 1.35rem 1.75rem;
+  }
+  section h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.4rem;
+  }
+  section h3 {
+    margin: 1.4rem 0 0.5rem;
+    font-size: 1.05rem;
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  .src {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    margin-bottom: 0.75rem;
+  }
+  .problem {
+    background: var(--soft);
+    padding: 0.85rem 1rem;
+    margin: 0.75rem 0 1rem;
+    font-size: 0.98rem;
+  }
+  .answer {
+    background: #f0f7f4;
+    border-left: 4px solid var(--ok);
+    padding: 0.75rem 1rem;
+    margin: 1rem 0 0.5rem;
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+  .answer strong { color: var(--ok); }
+  p, li { font-size: 1rem; }
+  ol.steps { padding-left: 1.3rem; }
+  ol.steps li { margin-bottom: 0.55rem; }
+  .katex { font-size: 1.05em; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    padding-bottom: 2rem;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>2026 冬 課外文理共通問題 解答</h1>
+  <p>12/25・12/26 実施分（大問2〜5）</p>
+</header>
+<nav>
+  <a href="#p2">大問2</a>
+  <a href="#p3">大問3</a>
+  <a href="#p4">大問4</a>
+  <a href="#p5">大問5</a>
+</nav>
+<main>
+
+<section id="p2">
+  <h2>2</h2>
+
+  <h3>(1)（京都大）</h3>
+  <div class="problem">
+    $x,y,z$ は実数で $2025^x=3^y=5^z$ を満たすとする。このとき $2xy+4xz-yz=0$ であることを示せ。
+  </div>
+  <ol class="steps">
+    <li>$2025=3^4\cdot5^2$ である。</li>
+    <li>$2025^x=3^y=5^z=k$（$k&gt;0$）とおく。<br>
+      $k=1$ のときは $x=y=z=0$ となり、求める式は明らかに成り立つ。</li>
+    <li>$k\neq1$ のとき、$2025=k^{1/x},\ 3=k^{1/y},\ 5=k^{1/z}$ と書ける（$x,y,z\neq0$）。</li>
+    <li>$2025=3^4\cdot5^2$ より
+      $$k^{1/x}=k^{4/y}\cdot k^{2/z}=k^{4/y+2/z}$$
+      よって
+      $$\frac{1}{x}=\frac{4}{y}+\frac{2}{z}=\frac{4z+2y}{yz}$$</li>
+    <li>両辺に $xyz$ をかけて $yz=x(4z+2y)=4xz+2xy$。<br>
+      整理すると $2xy+4xz-yz=0$。</li>
+  </ol>
+  <div class="answer"><strong>証明終わり</strong></div>
+
+  <h3>(2)（大分大）</h3>
+  <div class="problem">
+    $n$ を自然数とし、$a_n=\log_{10}\!\left(1+\dfrac{3}{n}\right)$ とする。<br>
+    （ア）$a_1,a_2$ を $\log_{10}2$ を用いて表せ。<br>
+    （イ）$S_n=a_1+\cdots+a_n$ とおく。$10^{S_n}$ を $n$ を用いて表せ。
+  </div>
+  <p><strong>（ア）</strong></p>
+  <p>
+    $a_1=\log_{10}4=\log_{10}(2^2)=2\log_{10}2$
+  </p>
+  <p>
+    $a_2=\log_{10}\dfrac{5}{2}=\log_{10}5-\log_{10}2=1-\log_{10}2-\log_{10}2=1-2\log_{10}2$
+  </p>
+  <div class="answer">
+    <strong>答え：</strong>
+    $a_1=2\log_{10}2,\quad a_2=1-2\log_{10}2$
+  </div>
+
+  <p><strong>（イ）</strong></p>
+  <p>
+    $a_k=\log_{10}\dfrac{k+3}{k}$ より
+    $$
+    S_n=\sum_{k=1}^{n}\log_{10}\frac{k+3}{k}
+    =\log_{10}\prod_{k=1}^{n}\frac{k+3}{k}
+    =\log_{10}\frac{4\cdot5\cdot\cdots\cdot(n+3)}{1\cdot2\cdot\cdots\cdot n}
+    =\log_{10}\frac{(n+1)(n+2)(n+3)}{6}
+    $$
+  </p>
+  <div class="answer">
+    <strong>答え：</strong>
+    $10^{S_n}=\dfrac{(n+1)(n+2)(n+3)}{6}$
+  </div>
+</section>
+
+<section id="p3">
+  <h2>3（東京都立大）</h2>
+  <div class="problem">
+    関数 $f(x)=\sqrt{2}\sin x-\sqrt{2}\cos x-\sin 2x$ に対して次の問いに答えよ。<br>
+    (1) $t=\cos\!\left(x+\dfrac{\pi}{4}\right)$ とおくとき、$f(x)$ を $t$ の式で表せ。<br>
+    (2) $f(x)$ の最大値と最小値を求めよ。<br>
+    (3) 方程式 $f(x)=a$ が $0\le x&lt;2\pi$ の範囲で相異なる2つの解をもつための実数 $a$ の条件を求めよ。
+  </div>
+
+  <h3>(1)</h3>
+  <ol class="steps">
+    <li>
+      $\cos\!\left(x+\dfrac{\pi}{4}\right)=\dfrac{1}{\sqrt{2}}(\cos x-\sin x)$ より
+      $$\sqrt{2}(\sin x-\cos x)=-2\cos\!\left(x+\dfrac{\pi}{4}\right)=-2t$$
+    </li>
+    <li>
+      $t^2=\dfrac{1}{2}(\cos x-\sin x)^2=\dfrac{1}{2}(1-\sin 2x)$ より
+      $\sin 2x=1-2t^2$。
+    </li>
+    <li>
+      したがって
+      $$f(x)=-2t-(1-2t^2)=2t^2-2t-1$$
+    </li>
+  </ol>
+  <div class="answer"><strong>答え：</strong>$f(x)=2t^2-2t-1$</div>
+
+  <h3>(2)</h3>
+  <p>$t=\cos\!\left(x+\dfrac{\pi}{4}\right)\in[-1,1]$。$g(t)=2t^2-2t-1$ とおく。</p>
+  <p>$g'(t)=4t-2=0 \Rightarrow t=\dfrac{1}{2}$</p>
+  <p>
+    $g(-1)=3,\quad g(1)=-1,\quad g\!\left(\dfrac{1}{2}\right)=-\dfrac{3}{2}$
+  </p>
+  <div class="answer">
+    <strong>答え：</strong>最大値 $3$，最小値 $-\dfrac{3}{2}$
+  </div>
+
+  <h3>(3)</h3>
+  <ol class="steps">
+    <li>
+      $x$ が $[0,2\pi)$ を動くとき、$t=\cos\!\left(x+\dfrac{\pi}{4}\right)$ は各値を次のようにとる。<br>
+      $t\in(-1,1)$ → ちょうど2回、$t=\pm1$ → ちょうど1回。
+    </li>
+    <li>
+      $g(t)=a$ の解は
+      $t=\dfrac{1\pm\sqrt{3+2a}}{2}$（$a\ge-\dfrac{3}{2}$）。
+    </li>
+    <li>
+      $g$ は $[-1,1]$ 上で下に凸、$g(1)=-1$、$g(-1)=3$、頂点 $\bigl(\tfrac12,-\tfrac32\bigr)$。
+      <ul>
+        <li>$a=-\dfrac{3}{2}$：$t=\dfrac12$ のみ → $x$ は2個</li>
+        <li>$-\dfrac{3}{2}&lt;a&lt;-1$：相異なる2つの $t\in(-1,1)$ → $x$ は4個</li>
+        <li>$a=-1$：$t=0,1$ → $x$ は $2+1=3$ 個</li>
+        <li>$-1&lt;a&lt;3$：$t\in(-1,1)$ が1つだけ → $x$ は2個</li>
+        <li>$a=3$：$t=-1$ のみ → $x$ は1個</li>
+      </ul>
+    </li>
+  </ol>
+  <div class="answer">
+    <strong>答え：</strong>$a=-\dfrac{3}{2}$ または $-1&lt;a&lt;3$
+  </div>
+</section>
+
+<section id="p4">
+  <h2>4（千葉大）</h2>
+  <div class="problem">
+    $z=\cos\dfrac{2\pi}{7}+i\sin\dfrac{2\pi}{7}$（$i$ は虚数単位）とする。<br>
+    (1) $z+z^2+z^3+z^4+z^5+z^6$ の値を求めよ。<br>
+    (2) $\alpha=z+z^2+z^4$ とおく。$\alpha+\bar\alpha,\ \alpha\bar\alpha,\ \alpha$ の値を求めよ。<br>
+    (3) $(1-z)(1-z^2)(1-z^3)(1-z^4)(1-z^5)(1-z^6)$ の値を求めよ。
+  </div>
+
+  <h3>(1)</h3>
+  <p>$z^7=1,\ z\neq1$ より $1+z+\cdots+z^6=0$。</p>
+  <div class="answer"><strong>答え：</strong>$-1$</div>
+
+  <h3>(2)</h3>
+  <ol class="steps">
+    <li>$\bar z=z^6,\ \overline{z^2}=z^5,\ \overline{z^4}=z^3$ より
+      $\bar\alpha=z^3+z^5+z^6$。</li>
+    <li>
+      $$\alpha+\bar\alpha=z+z^2+\cdots+z^6=-1$$
+    </li>
+    <li>
+      $\alpha^2=z^2+z^4+z^8+2z^3+2z^5+2z^6
+      =z+z^2+z^4+2(z^3+z^5+z^6)
+      =\alpha+2\bar\alpha=\alpha+2(-1-\alpha)=-\alpha-2$
+      よって $\alpha^2+\alpha+2=0$。
+    </li>
+    <li>
+      $\alpha\bar\alpha=\alpha(-1-\alpha)=-\alpha-\alpha^2=2$。
+    </li>
+    <li>
+      $\alpha=\dfrac{-1\pm i\sqrt7}{2}$。
+      $\operatorname{Im}\alpha=\sin\dfrac{2\pi}{7}+\sin\dfrac{4\pi}{7}+\sin\dfrac{8\pi}{7}&gt;0$ より
+      $\alpha=\dfrac{-1+i\sqrt7}{2}$。
+    </li>
+  </ol>
+  <div class="answer">
+    <strong>答え：</strong>
+    $\alpha+\bar\alpha=-1,\quad \alpha\bar\alpha=2,\quad \alpha=\dfrac{-1+i\sqrt7}{2}$
+  </div>
+
+  <h3>(3)</h3>
+  <p>
+    $x^7-1=(x-1)\displaystyle\prod_{k=1}^{6}(x-z^k)$ より
+    $$\prod_{k=1}^{6}(x-z^k)=\frac{x^7-1}{x-1}$$
+    $x=1$ を代入すると（または極限をとると）右辺は $7$。
+  </p>
+  <div class="answer"><strong>答え：</strong>$7$</div>
+</section>
+
+<section id="p5">
+  <h2>5（琉球大）</h2>
+  <div class="problem">
+    2つの箱 A, B があり、どちらの箱にも赤玉と白玉が1個ずつ入っている。それぞれの箱から無作為に玉を1個取り出し、取り出した玉を交換して箱に戻す操作を繰り返す。$n$ 回の操作の後、箱 A, B のどちらにも赤玉・白玉が1個ずつ入っている確率を $P_n$ とする。<br>
+    (1) $P_1,P_2$ を求めよ。<br>
+    (2) $P_n$ を用いて $P_{n+1}$ を表せ。<br>
+    (3) $P_n$ を求めよ。
+  </div>
+
+  <h3>(1)(2)</h3>
+  <ol class="steps">
+    <li>
+      状態を2つに分ける。<br>
+      ・状態 S：両箱とも赤1・白1（確率 $P_n$）<br>
+      ・状態 D：一方が赤2、他方が白2（確率 $1-P_n$）
+    </li>
+    <li>
+      S → S：同じ色を取り出す確率 $\dfrac12\cdot\dfrac12\times2=\dfrac12$。<br>
+      D → S：必ず起きる（確率 $1$）。
+    </li>
+    <li>
+      $$P_{n+1}=\frac12 P_n+(1-P_n)=1-\frac12 P_n$$
+    </li>
+    <li>
+      初期は状態 S なので $P_0=1$。<br>
+      $P_1=1-\dfrac12=\dfrac12$。<br>
+      $P_2=1-\dfrac12\cdot\dfrac12=\dfrac34$。
+    </li>
+  </ol>
+  <div class="answer">
+    <strong>答え：</strong>
+    (1) $P_1=\dfrac12,\ P_2=\dfrac34$　
+    (2) $P_{n+1}=1-\dfrac12 P_n$
+  </div>
+
+  <h3>(3)</h3>
+  <p>定常解 $L=1-\dfrac12 L$ より $L=\dfrac23$。</p>
+  <p>$Q_n=P_n-\dfrac23$ とおくと $Q_{n+1}=-\dfrac12 Q_n$。</p>
+  <p>$Q_0=\dfrac13$ より $Q_n=\dfrac13\left(-\dfrac12\right)^n$。</p>
+  <p>
+    $$P_n=\frac23+\frac{(-1)^n}{3\cdot2^n}=\frac{2^{n+1}+(-1)^n}{3\cdot2^n}$$
+  </p>
+  <div class="answer">
+    <strong>答え：</strong>
+    $P_n=\dfrac{2^{n+1}+(-1)^n}{3\cdot 2^n}$
+  </div>
+</section>
+
+</main>
+<footer>2026 冬 課外文理共通問題 — 解答まとめ</footer>
+</body>
+</html>
