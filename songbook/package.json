@@ -1,0 +1,10 @@
+{
+  "name": "songbook",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal karaoke song checklist",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "build": "mkdir -p dist && cp index.html styles.css app.js dist/"
+  }
+}

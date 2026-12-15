@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Songbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="brand">My Songbook</p>
+    <h1 class="headline">自分だけの曲メモ</h1>
+    <p class="lede">聞いた曲と、カラオケで歌える曲をチェックして残す。</p>
+  </header>
+
+  <main class="shell">
+    <section class="toolbar" aria-label="操作">
+      <div class="stats" id="stats" aria-live="polite"></div>
+      <div class="filters" role="tablist" aria-label="絞り込み">
+        <button type="button" class="filter is-active" data-filter="all" role="tab" aria-selected="true">すべて</button>
+        <button type="button" class="filter" data-filter="heard" role="tab" aria-selected="false">聞いた</button>
+        <button type="button" class="filter" data-filter="singable" role="tab" aria-selected="false">歌える</button>
+        <button type="button" class="filter" data-filter="todo" role="tab" aria-selected="false">未チェック</button>
+      </div>
+      <label class="search">
+        <span class="sr-only">検索</span>
+        <input type="search" id="search" placeholder="曲名・アーティストで検索" autocomplete="off" />
+      </label>
+    </section>
+
+    <section class="add-panel" aria-label="曲を追加">
+      <form id="add-form" class="add-form">
+        <input type="text" id="title-input" name="title" placeholder="曲名" required maxlength="80" />
+        <input type="text" id="artist-input" name="artist" placeholder="アーティスト" maxlength="80" />
+        <button type="submit" class="btn primary">追加</button>
+      </form>
+    </section>
+
+    <section aria-label="曲リスト">
+      <ul class="song-list" id="song-list"></ul>
+      <p class="empty" id="empty" hidden>該当する曲がありません</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>データはこの端末のブラウザに保存されます</p>
+    <div class="foot-actions">
+      <button type="button" class="btn ghost" id="export-btn">書き出し</button>
+      <label class="btn ghost file-btn">
+        読み込み
+        <input type="file" id="import-input" accept="application/json,.json" hidden />
+      </label>
+      <button type="button" class="btn ghost danger" id="reset-btn">初期リストに戻す</button>
+    </div>
+  </footer>
+
+  <dialog id="edit-dialog" class="dialog">
+    <form method="dialog" id="edit-form" class="dialog-form">
+      <h2>曲を編集</h2>
+      <label>
+        曲名
+        <input type="text" id="edit-title" required maxlength="80" />
+      </label>
+      <label>
+        アーティスト
+        <input type="text" id="edit-artist" maxlength="80" />
+      </label>
+      <label class="note-label">
+        メモ
+        <textarea id="edit-note" rows="3" maxlength="200" placeholder="キー、練習メモなど"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="submit" class="btn primary" value="save">保存</button>
+        <button type="button" class="btn ghost" id="edit-cancel">キャンセル</button>
+        <button type="button" class="btn ghost danger" id="edit-delete">削除</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
